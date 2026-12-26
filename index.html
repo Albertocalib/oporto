@@ -178,23 +178,26 @@ dt{font-weight:700;font-size:16px}dd{margin:0;font-size:18px;line-height:1.3}
 /* sellos */
 .tinta{fill:none;stroke:var(--t);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tinta .a{fill:var(--k)}.tinta .p{fill:var(--p,#f8f1e2)}.tinta .f{fill:var(--t)}
-.dib{transform:translate(60px,60px) scale(var(--z,1.36)) translate(-30px,-30px)}
+.dib{transform:translate(60px,60px) translate(-30px,-30px)}
 .sello{position:absolute;z-index:5;right:12px;top:28px;width:78px;height:78px;border-radius:50%;border:3px dashed #fff;background:#0b1024a6;color:#fff;display:grid;place-content:center;padding:0}
-.sello b{font:400 18px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}.sello svg{display:none;width:104px;height:104px;filter:drop-shadow(0 2px 5px #0007)}
-.sello[aria-pressed=true]{border:0;background:none;width:104px;height:104px;right:8px;top:22px;transform:rotate(-10deg)}
+.sello b{font:400 18px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}.sello svg{display:none;width:128px;height:128px;filter:drop-shadow(0 2px 5px #0007)}
+.sello[aria-pressed=true]{border:0;background:none;width:128px;height:128px;right:6px;top:20px;transform:rotate(-10deg)}
 .sello[aria-pressed=true] b{display:none}.sello[aria-pressed=true] svg{display:block}
 .cae{visibility:hidden}
-.estampa{position:absolute;z-index:6;left:50%;top:50%;width:min(74vw,74%,330px);aspect-ratio:1;pointer-events:none;--z:1;transform:translate(-50%,-50%) rotate(-10deg);filter:drop-shadow(0 6px 18px #0008)}
-.estampa svg{width:100%;height:100%}.estampa text{fill:var(--t);font:400 11px Anton,Impact,sans-serif;letter-spacing:.9px;text-anchor:middle}
+.estampa{position:absolute;z-index:6;left:50%;top:50%;width:min(74vw,74%,330px);aspect-ratio:1;pointer-events:none;transform:translate(-50%,-50%) rotate(-10deg);filter:drop-shadow(0 6px 18px #0008)}
+.estampa svg{width:100%;height:100%}.timbre text{fill:var(--t);font:400 11px Anton,Impact,sans-serif;letter-spacing:.9px;text-anchor:middle}
 #pasaporte{background:#6d1230;color:#fff;text-align:center}
 #pasaporte .caja{max-width:760px}#pasaporte .intro{margin-left:auto;margin-right:auto}
 .van{font-family:Anton,Impact,sans-serif;font-size:64px;line-height:1;color:var(--me);margin-top:26px}.van small{font-size:26px;color:#fff}
 #pasaporte .via{height:10px;border-radius:5px;background:#ffffff2e;overflow:hidden;margin:14px auto 30px;max-width:420px}#pasaporte .via i{display:block;height:100%;background:var(--me);transform:scaleX(0);transform-origin:0 0;transition:transform .8s var(--sale)}
-.hojas{list-style:none;margin:0;padding:22px 10px;background:#f4ecdc;border-radius:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:20px 4px}
-.hojas button{width:100%;color:#5d5547;padding:0;font-size:15px;line-height:1.15;display:grid;justify-items:center;align-content:start;gap:5px}
-.hojas svg{width:98px;height:98px;--p:#f4ecdc}.hojas b{font-weight:600}.hojas small{font-size:14px}.hojas small:empty{display:none}
-.hojas button:not(.on) svg{--t:#8d8271!important;--k:transparent;opacity:.5}
-.hojas .on svg{transform:rotate(var(--g));--p:#fbf6ea}.hojas .on b{color:var(--t)}
+.hojas{list-style:none;margin:0;padding:20px 8px;background:#f4ecdc;border-radius:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px 4px}
+.hojas button{width:100%;padding:0;display:grid;justify-items:center}
+.hojas svg{width:100%;max-width:164px;aspect-ratio:1;--p:#f4ecdc}
+.hojas button:not(.on) svg{--t:#8d8271!important;--k:transparent;opacity:.55}
+.hojas .on svg{transform:rotate(var(--g));--p:#fbf6ea}
+#quita{margin:auto;border:0;padding:26px 22px 22px;border-radius:22px;background:var(--bl);color:var(--ne);width:min(92vw,380px);text-align:center}
+#quita::backdrop{background:#0b1024cc}#quita svg{width:min(66vw,270px);aspect-ratio:1;margin:0 auto;transform:rotate(-6deg)}
+#quita p{font-size:19px;font-weight:600;margin:16px 0 14px}#quita .bot{width:100%;margin-top:10px}#quita .azulon{background:var(--az);color:#fff}
 #premio{width:100%;max-width:420px;margin:24px auto 0;background:var(--me);font-size:20px}#premio[hidden]{display:none}
 #sorpresa{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:var(--noche);color:#fff;overflow:hidden;text-align:center}
 #sorpresa .ciudad{position:absolute;left:50%;bottom:0;width:max(100%,72svh);max-width:none;transform:translateX(-50%)}
@@ -326,10 +329,12 @@ dt{font-weight:700;font-size:16px}dd{margin:0;font-size:18px;line-height:1.3}
 
 <section id="pasaporte"><div class="caja"><h2>Vuestro pasaporte</h2><p class="intro">Cada foto tiene un sello redondo. Tocadlo cuando hayáis estado allí. Con 12 sellos, hay sorpresa.</p>
 <p class="van" aria-live="polite"><span id="van">0</span> <small>de 12</small></p><div class="via"><i></i></div>
-<ul class="hojas"><li><button data-v="clerigos" style="--t:#1f50c8;--k:#f5a77e"><svg aria-hidden="true"><use href="#s-clerigos"/></svg><b>Clérigos</b><small></small></button></li><li><button data-v="lello" style="--t:#c2331f;--k:#f7c9a0"><svg aria-hidden="true"><use href="#s-lello"/></svg><b>Lello</b><small></small></button></li><li><button data-v="bento" style="--t:#1f50c8;--k:#a9c3ff"><svg aria-hidden="true"><use href="#s-bento"/></svg><b>São Bento</b><small></small></button></li><li><button data-v="se" style="--t:#22315c;--k:#d9c39a"><svg aria-hidden="true"><use href="#s-se"/></svg><b>Catedral</b><small></small></button></li><li><button data-v="bolsa" style="--t:#17704a;--k:#ffd166"><svg aria-hidden="true"><use href="#s-bolsa"/></svg><b>La Bolsa</b><small></small></button></li><li><button data-v="francisco" style="--t:#8a5a00;--k:#ffcf4d"><svg aria-hidden="true"><use href="#s-francisco"/></svg><b>San Francisco</b><small></small></button></li><li><button data-v="puente" style="--t:#22315c;--k:#f5a77e"><svg aria-hidden="true"><use href="#s-puente"/></svg><b>Puente Luis I</b><small></small></button></li><li><button data-v="morro" style="--t:#17704a;--k:#9fd8a4"><svg aria-hidden="true"><use href="#s-morro"/></svg><b>Jardim do Morro</b><small></small></button></li><li><button data-v="ribeira" style="--t:#c2331f;--k:#ffc46b"><svg aria-hidden="true"><use href="#s-ribeira"/></svg><b>La Ribeira</b><small></small></button></li><li><button data-v="bolhao" style="--t:#17704a;--k:#ff9d7a"><svg aria-hidden="true"><use href="#s-bolhao"/></svg><b>Bolhão</b><small></small></button></li><li><button data-v="cristal" style="--t:#0f6e7c;--k:#8fdcd2"><svg aria-hidden="true"><use href="#s-cristal"/></svg><b>Palacio de Cristal</b><small></small></button></li><li><button data-v="imperial" style="--t:#a3231a;--k:#ffc93c"><svg aria-hidden="true"><use href="#s-imperial"/></svg><b>McDonald’s Imperial</b><small></small></button></li><li><button data-v="majestic" style="--t:#6b3a1e;--k:#f0c28a"><svg aria-hidden="true"><use href="#s-majestic"/></svg><b>Majestic</b><small></small></button></li><li><button data-v="almas" style="--t:#1f50c8;--k:#bcd0ff"><svg aria-hidden="true"><use href="#s-almas"/></svg><b>Las Almas</b><small></small></button></li><li><button data-v="carmo" style="--t:#1f50c8;--k:#ffd98a"><svg aria-hidden="true"><use href="#s-carmo"/></svg><b>El Carmo</b><small></small></button></li><li><button data-v="funicular" style="--t:#17704a;--k:#ffc46b"><svg aria-hidden="true"><use href="#s-funicular"/></svg><b>Funicular</b><small></small></button></li><li><button data-v="ayuntamiento" style="--t:#22315c;--k:#b9c8e8"><svg aria-hidden="true"><use href="#s-ayuntamiento"/></svg><b>Ayuntamiento</b><small></small></button></li><li><button data-v="francesinha" style="--t:#b23a12;--k:#ffc93c"><svg aria-hidden="true"><use href="#s-francesinha"/></svg><b>Francesinha</b><small></small></button></li><li><button data-v="bacalao" style="--t:#1f50c8;--k:#a9d3f5"><svg aria-hidden="true"><use href="#s-bacalao"/></svg><b>Bacalao</b><small></small></button></li><li><button data-v="bifana" style="--t:#8e3b16;--k:#f3c07a"><svg aria-hidden="true"><use href="#s-bifana"/></svg><b>Bifana</b><small></small></button></li><li><button data-v="nata" style="--t:#8a4b08;--k:#ffd35c"><svg aria-hidden="true"><use href="#s-nata"/></svg><b>Pastel de nata</b><small></small></button></li><li><button data-v="ovos" style="--t:#b85a00;--k:#ffe0b8"><svg aria-hidden="true"><use href="#s-ovos"/></svg><b>Ovos moles</b><small></small></button></li><li><button data-v="bodega" style="--t:#7a1438;--k:#e8a07a"><svg aria-hidden="true"><use href="#s-bodega"/></svg><b>La bodega</b><small></small></button></li><li><button data-v="barco" style="--t:#7a1438;--k:#f5a77e"><svg aria-hidden="true"><use href="#s-barco"/></svg><b>El barco</b><small></small></button></li><li><button data-v="braga" style="--t:#17704a;--k:#cfe3b4"><svg aria-hidden="true"><use href="#s-braga"/></svg><b>Braga</b><small></small></button></li><li><button data-v="guimaraes" style="--t:#c2331f;--k:#e9c79b"><svg aria-hidden="true"><use href="#s-guimaraes"/></svg><b>Guimarães</b><small></small></button></li><li><button data-v="aveiro" style="--t:#1f50c8;--k:#ffc93c"><svg aria-hidden="true"><use href="#s-aveiro"/></svg><b>Aveiro</b><small></small></button></li><li><button data-v="douro" style="--t:#7a1438;--k:#b7d58a"><svg aria-hidden="true"><use href="#s-douro"/></svg><b>El Duero</b><small></small></button></li></ul><button class="bot" id="premio" hidden>Ver la sorpresa</button></div></section>
+<ul class="hojas"><li><button data-v="clerigos" data-n="Clérigos" data-t="¡Visto!" style="--t:#1f50c8;--k:#f5a77e"><svg aria-hidden="true"><use href="#s-clerigos"/></svg></button></li><li><button data-v="lello" data-n="Lello" data-t="¡Visto!" style="--t:#c2331f;--k:#f7c9a0"><svg aria-hidden="true"><use href="#s-lello"/></svg></button></li><li><button data-v="bento" data-n="São Bento" data-t="¡Visto!" style="--t:#1f50c8;--k:#a9c3ff"><svg aria-hidden="true"><use href="#s-bento"/></svg></button></li><li><button data-v="se" data-n="Catedral" data-t="¡Visto!" style="--t:#22315c;--k:#d9c39a"><svg aria-hidden="true"><use href="#s-se"/></svg></button></li><li><button data-v="bolsa" data-n="La Bolsa" data-t="¡Visto!" style="--t:#17704a;--k:#ffd166"><svg aria-hidden="true"><use href="#s-bolsa"/></svg></button></li><li><button data-v="francisco" data-n="San Francisco" data-t="¡Visto!" style="--t:#8a5a00;--k:#ffcf4d"><svg aria-hidden="true"><use href="#s-francisco"/></svg></button></li><li><button data-v="puente" data-n="Puente Luis I" data-t="¡Visto!" style="--t:#22315c;--k:#f5a77e"><svg aria-hidden="true"><use href="#s-puente"/></svg></button></li><li><button data-v="morro" data-n="Jardim do Morro" data-t="¡Visto!" style="--t:#17704a;--k:#9fd8a4"><svg aria-hidden="true"><use href="#s-morro"/></svg></button></li><li><button data-v="ribeira" data-n="La Ribeira" data-t="¡Visto!" style="--t:#c2331f;--k:#ffc46b"><svg aria-hidden="true"><use href="#s-ribeira"/></svg></button></li><li><button data-v="bolhao" data-n="Bolhão" data-t="¡Visto!" style="--t:#17704a;--k:#ff9d7a"><svg aria-hidden="true"><use href="#s-bolhao"/></svg></button></li><li><button data-v="cristal" data-n="Palacio de Cristal" data-t="¡Visto!" style="--t:#0f6e7c;--k:#8fdcd2"><svg aria-hidden="true"><use href="#s-cristal"/></svg></button></li><li><button data-v="imperial" data-n="McDonald’s Imperial" data-t="¡Visto!" style="--t:#a3231a;--k:#ffc93c"><svg aria-hidden="true"><use href="#s-imperial"/></svg></button></li><li><button data-v="majestic" data-n="Majestic" data-t="¡Visto!" style="--t:#6b3a1e;--k:#f0c28a"><svg aria-hidden="true"><use href="#s-majestic"/></svg></button></li><li><button data-v="almas" data-n="Las Almas" data-t="¡Visto!" style="--t:#1f50c8;--k:#bcd0ff"><svg aria-hidden="true"><use href="#s-almas"/></svg></button></li><li><button data-v="carmo" data-n="El Carmo" data-t="¡Visto!" style="--t:#1f50c8;--k:#ffd98a"><svg aria-hidden="true"><use href="#s-carmo"/></svg></button></li><li><button data-v="funicular" data-n="Funicular" data-t="¡Visto!" style="--t:#17704a;--k:#ffc46b"><svg aria-hidden="true"><use href="#s-funicular"/></svg></button></li><li><button data-v="ayuntamiento" data-n="Ayuntamiento" data-t="¡Visto!" style="--t:#22315c;--k:#b9c8e8"><svg aria-hidden="true"><use href="#s-ayuntamiento"/></svg></button></li><li><button data-v="francesinha" data-n="Francesinha" data-t="¡Ñam!" style="--t:#b23a12;--k:#ffc93c"><svg aria-hidden="true"><use href="#s-francesinha"/></svg></button></li><li><button data-v="bacalao" data-n="Bacalao" data-t="¡Ñam!" style="--t:#1f50c8;--k:#a9d3f5"><svg aria-hidden="true"><use href="#s-bacalao"/></svg></button></li><li><button data-v="bifana" data-n="Bifana" data-t="¡Ñam!" style="--t:#8e3b16;--k:#f3c07a"><svg aria-hidden="true"><use href="#s-bifana"/></svg></button></li><li><button data-v="nata" data-n="Pastel de nata" data-t="¡Ñam!" style="--t:#8a4b08;--k:#ffd35c"><svg aria-hidden="true"><use href="#s-nata"/></svg></button></li><li><button data-v="ovos" data-n="Ovos moles" data-t="¡Ñam!" style="--t:#b85a00;--k:#ffe0b8"><svg aria-hidden="true"><use href="#s-ovos"/></svg></button></li><li><button data-v="bodega" data-n="La bodega" data-t="¡Visto!" style="--t:#7a1438;--k:#e8a07a"><svg aria-hidden="true"><use href="#s-bodega"/></svg></button></li><li><button data-v="barco" data-n="El barco" data-t="¡Visto!" style="--t:#7a1438;--k:#f5a77e"><svg aria-hidden="true"><use href="#s-barco"/></svg></button></li><li><button data-v="braga" data-n="Braga" data-t="¡Visto!" style="--t:#17704a;--k:#cfe3b4"><svg aria-hidden="true"><use href="#s-braga"/></svg></button></li><li><button data-v="guimaraes" data-n="Guimarães" data-t="¡Visto!" style="--t:#c2331f;--k:#e9c79b"><svg aria-hidden="true"><use href="#s-guimaraes"/></svg></button></li><li><button data-v="aveiro" data-n="Aveiro" data-t="¡Visto!" style="--t:#1f50c8;--k:#ffc93c"><svg aria-hidden="true"><use href="#s-aveiro"/></svg></button></li><li><button data-v="douro" data-n="El Duero" data-t="¡Visto!" style="--t:#7a1438;--k:#b7d58a"><svg aria-hidden="true"><use href="#s-douro"/></svg></button></li></ul><button class="bot" id="premio" hidden>Ver la sorpresa</button></div></section>
 <dialog id="sorpresa" aria-labelledby="ole"><img class="ciudad" data-src="escena/noche-movil.svg" alt=""><img class="ciudad" data-src="escena/luz1-movil.svg" alt=""><img class="ciudad" data-src="escena/luz2-movil.svg" alt="">
 <div class="dentro"><h2 id="ole">¡Oporto es vuestro!</h2><p>12 sellos. La ciudad os despide con fuegos artificiales.</p></div>
 <div class="pie2"><a class="bot w" href="https://wa.me/?text=%C2%A1Tenemos%2012%20sellos%20en%20el%20pasaporte%20de%20Oporto!">Contádnoslo por WhatsApp</a><button class="bot">Seguir viajando</button></div></dialog>
+
+<dialog id="quita"><svg class="timbre" aria-hidden="true"></svg><p></p><button class="bot"></button><button class="bot"></button></dialog>
 
 <section id="album"><div class="caja"><h2>Vuestro álbum</h2>
 <div class="fotos" aria-hidden="true"><i style="--c:#1f50c8"></i><i style="--c:#6d1230"></i><i style="--c:#f5a77e"></i><svg viewBox="0 0 48 56"><path d="M13 26V16a11 11 0 0122 0v10" fill="none" stroke="#1a1a1c" stroke-width="6"/><rect x="5" y="24" width="38" height="29" rx="6" fill="#1a1a1c"/><circle cx="24" cy="38" r="5" fill="#f5a77e"/></svg></div>
@@ -456,19 +461,21 @@ vuelve.onclick=function(){scrollTo(0,desde);vuelve.hidden=true};
  var META=12,G=[-12,7,-5,11,-8],S={},d=$('#sorpresa'),premio=$('#premio'),tic=0;
  try{S=JSON.parse(localStorage.getItem('sellos'))||{}}catch(e){}
  var bs=$$('.sello'),hs=$$('.hojas button'),ids=hs.map(function(h){return h.dataset.v});
+ function timbre(v,i,n,dice){
+  var tx;v.setAttribute('viewBox','0 0 120 120');v.setAttribute('class','timbre');v.innerHTML='<use href="#s-'+i+'"/><text><textPath href="#arriba" startOffset="50%"></textPath></text><text><textPath href="#abajo" startOffset="50%"></textPath></text>';
+  tx=$$('textPath',v);tx[0].textContent=n.toUpperCase();tx[1].textContent=(/braga|guimaraes|aveiro|douro|ovos/.test(i)?'PORTUGAL':'OPORTO')+(S[i]?' · '+S[i].toUpperCase()+' · '+dice.toUpperCase():'')}
  function cuantos(){return ids.filter(function(i){return S[i]}).length}
  function pinta(){
-  bs.forEach(function(b){var f=S[b.dataset.s];b.setAttribute('aria-pressed',!!f);b.setAttribute('aria-label',f?'Quitar el sello de '+b.dataset.n:'Poner el sello de '+b.dataset.n)});
-  hs.forEach(function(h,i){var f=S[h.dataset.v];h.className=f?'on':'';h.style.setProperty('--g',G[i%5]+'deg');h.lastChild.textContent=f||''});
+  bs.forEach(function(b){var f=S[b.dataset.s];b.setAttribute('aria-pressed',!!f);if(f)timbre($('svg',b),b.dataset.s,b.dataset.n,b.dataset.t);b.setAttribute('aria-label',f?'Sello de '+b.dataset.n+', '+f+'. Ver o quitar':'Poner el sello de '+b.dataset.n)});
+  hs.forEach(function(h,i){var f=S[h.dataset.v];h.className=f?'on':'';h.style.setProperty('--g',G[i%5]+'deg');timbre($('svg',h),h.dataset.v,h.dataset.n,h.dataset.t);h.setAttribute('aria-label',h.dataset.n+(f?', sellado el '+f:', sin sellar'))});
   var n=cuantos();$('#van').textContent=n;$('#pasaporte .via i').style.transform='scaleX('+Math.min(1,n/META)+')';premio.hidden=n<META}
  // el sello cae en grande sobre la foto y luego se va a su esquina
  function estampa(b,i){
   if(quieto||!b.animate)return;
-  var h=b.parentNode,x=document.createElement('div'),lejos=/braga|guimaraes|aveiro|douro|ovos/.test(i);x.className='estampa';x.style.cssText+=b.style.cssText;
-  x.innerHTML='<svg viewBox="0 0 120 120"><use href="#s-'+i+'"/><text><textPath href="#arriba" startOffset="50%"></textPath></text><text><textPath href="#abajo" startOffset="50%"></textPath></text></svg>';
-  var tx=$$('textPath',x);tx[0].textContent=b.dataset.n.toUpperCase();tx[1].textContent=(lejos?'PORTUGAL':'OPORTO')+' · '+S[i].toUpperCase()+' · '+b.dataset.t.toUpperCase();
+  var h=b.parentNode,x=document.createElement('div'),v=document.createElementNS('http://www.w3.org/2000/svg','svg');x.className='estampa';x.style.cssText+=b.style.cssText;
+  timbre(v,i,b.dataset.n,b.dataset.t);x.appendChild(v);
   b.classList.add('cae');h.appendChild(x);
-  var H=h.getBoundingClientRect(),B=b.getBoundingClientRect(),q=B.width/x.offsetWidth*.86,dx=B.left+B.width/2-H.left-H.width/2,dy=B.top+B.height/2-H.top-H.height/2,c='translate(-50%,-50%) ';
+  var H=h.getBoundingClientRect(),B=b.getBoundingClientRect(),q=b.offsetWidth/x.offsetWidth,dx=B.left+B.width/2-H.left-H.width/2,dy=B.top+B.height/2-H.top-H.height/2,c='translate(-50%,-50%) ';
   if(navigator.vibrate)setTimeout(function(){navigator.vibrate(35)},210);
   x.animate([{transform:c+'rotate(14deg) scale(2.3)',opacity:0,easing:'cubic-bezier(.5,0,.9,.5)'},{transform:c+'rotate(-10deg) scale(.94)',opacity:1,offset:.1},{transform:c+'rotate(-10deg) scale(1)',opacity:1,offset:.15},{transform:c+'rotate(-10deg) scale(1)',opacity:1,offset:.78,easing:'cubic-bezier(.5,0,.2,1)'},{transform:'translate('+dx+'px,'+dy+'px) '+c+'rotate(-10deg) scale('+q+')',opacity:1}],{duration:2300,fill:'forwards'}).onfinish=function(){x.remove();b.classList.remove('cae')}}
  function cohete(){
@@ -481,10 +488,19 @@ vuelve.onclick=function(){scrollTo(0,desde);vuelve.hidden=true};
   if(quieto||!d.animate)return;cohete();clearInterval(tic);tic=setInterval(cohete,520)}
  function cierra(){clearInterval(tic);if(d.close)d.close();else d.removeAttribute('open')}
  $('button',d).onclick=cierra;d.addEventListener('close',function(){clearInterval(tic)});premio.onclick=fiesta2;
+ // quitar un sello cuesta dos pasos, y el dedo que toca dos veces cae en «No, dejarlo»
+ var dq=$('#quita'),q1=$$('button',dq)[0],q2=$$('button',dq)[1],qp=$('p',dq);
+ function fuera(){if(dq.close)dq.close();else dq.removeAttribute('open')}
+ function mira(b){var i=b.dataset.s;dq.style.cssText=b.style.cssText;timbre($('svg',dq),i,b.dataset.n,b.dataset.t);
+  qp.textContent='Sellado el '+S[i];q1.className='bot azulon';q1.textContent='Cerrar';q2.className='bot';q2.textContent='Quitar el sello';q1.onclick=fuera;
+  q2.onclick=function(){qp.textContent='¿Seguro? Se perderá la fecha: '+S[i]+'.';q1.className='bot';q1.textContent='Sí, quitarlo';q2.className='bot azulon';q2.textContent='No, dejarlo';q2.onclick=fuera;q1.onclick=function(){delete S[i];guarda();pinta();fuera()}};
+  if(dq.showModal)dq.showModal();else dq.setAttribute('open','')}
+ function guarda(){try{localStorage.setItem('sellos',JSON.stringify(S))}catch(e){}}
+ dq.addEventListener('click',function(e){if(e.target===dq)fuera()});
  bs.forEach(function(b){b.onclick=function(){var i=b.dataset.s,antes=cuantos();
-  if(S[i])delete S[i];else S[i]=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.','');
-  try{localStorage.setItem('sellos',JSON.stringify(S))}catch(e){}
-  pinta();$$('.estampa',b.parentNode).forEach(function(x){x.remove()});b.classList.remove('cae');if(S[i])estampa(b,i)
+  if(S[i])return mira(b);
+  S[i]=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.','');
+  guarda();pinta();estampa(b,i)
   var dada=0;try{dada=localStorage.getItem('premio')}catch(e){}
   if(antes<META&&cuantos()>=META&&!dada){try{localStorage.setItem('premio',1)}catch(e){}setTimeout(fiesta2,quieto?300:2700)}}});
  hs.forEach(function(h){h.onclick=function(){salta(h.dataset.v,$('#pasaporte'),'Volver al pasaporte')}});
@@ -495,7 +511,7 @@ vuelve.onclick=function(){scrollTo(0,desde);vuelve.hidden=true};
  var s=$('#lluvia'),b=$('#paraguas');
  b.onclick=function(){var si=s.classList.toggle('moja');b.setAttribute('aria-expanded',si);b.textContent=si?'Ha escampado':'Abrid el paraguas';
   if(si)$$('#techo img').forEach(function(x){if(x.dataset.src){x.src=x.dataset.src;delete x.dataset.src}})};
- $$('#techo a').forEach(function(a){a.onclick=function(e){e.preventDefault();salta(a.getAttribute('href').slice(3),s,'Volver a los planes de lluvia')}});
+ $$('#techo a').forEach(function(a){a.onclick=function(e){e.preventDefault();salta(a.getAttribute('href').slice(3),s,'Volver a la lluvia')}});
 })();
 // sin cobertura
 (function(){
